@@ -32,7 +32,7 @@ public class AbsLoader extends SimpleJsonResourceReloadListener {
 				.sorted(Comparator.comparingInt((entry) -> entry.getValue().getAsJsonObject().has("priority") ? entry.getValue().getAsJsonObject().get("priority").getAsInt() : 1000))
 				.map((entry) -> Map.entry(entry.getKey(), AdvancementRule.decode(entry.getValue().getAsJsonObject())))
 				.sorted(Comparator.comparingInt(a -> a.getValue().getPriority()))
-				.collect(Collectors.toMap((entry) -> new ResourceLocation(entry.getKey()), Map.Entry::getValue, AdvancementRule::handleMerge, LinkedHashMap::new));
+				.collect(Collectors.toMap((entry) -> ResourceLocation.parse(entry.getKey()), Map.Entry::getValue, AdvancementRule::handleMerge, LinkedHashMap::new));
 
 		Abs.abs.putAll(abs);
 	}

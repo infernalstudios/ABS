@@ -36,10 +36,10 @@ public class SpawningRules {
 	}
 
 	public static SpawningRules handleMerge(SpawningRules a, int priorityA, SpawningRules b, int priorityB) {
-		Set<ResourceLocation> mergedIncluded = new HashSet<ResourceLocation>();
-		Set<ResourceLocation> mergedExcluded = new HashSet<ResourceLocation>();
-		Set<MobSpawnType> mergedIncludedTypes = new HashSet<MobSpawnType>();
-		Set<MobSpawnType> mergedExcludedTypes = new HashSet<MobSpawnType>();
+		Set<ResourceLocation> mergedIncluded = new HashSet<>();
+		Set<ResourceLocation> mergedExcluded = new HashSet<>();
+		Set<MobSpawnType> mergedIncludedTypes = new HashSet<>();
+		Set<MobSpawnType> mergedExcludedTypes = new HashSet<>();
 
 		for (MobSpawnType type : a.include.types) {
 			if (b.exclude.types.contains(type)) {

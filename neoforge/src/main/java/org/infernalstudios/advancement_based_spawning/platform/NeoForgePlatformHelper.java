@@ -1,10 +1,9 @@
 package org.infernalstudios.advancement_based_spawning.platform;
 
 import org.infernalstudios.advancement_based_spawning.platform.services.IPlatformHelper;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Path;
 
@@ -28,6 +27,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public Path getConfigDirectory() {
         return FMLPaths.CONFIGDIR.get();
+    }
+
+    @Override
+    public boolean isPhysicalClient() {
+        return FMLLoader.getDist().isClient();
     }
 
 }

@@ -9,7 +9,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -69,7 +69,7 @@ public class Abs {
 	}
 
 	private static boolean hasAdvancement(ServerPlayer serverPlayer, ResourceLocation adv) {
-		Advancement advancement = serverPlayer.getServer().getAdvancements().getAdvancement(adv);
+		AdvancementHolder advancement = serverPlayer.getServer().getAdvancements().get(adv);
 		return advancement != null && serverPlayer.getAdvancements().getOrStartProgress(advancement).isDone();
 	}
 }

@@ -34,15 +34,15 @@ public class FilterRules {
 	}
 
 	public static FilterRules decode(JsonElement element) {
-		Set<ResourceLocation> entities = new HashSet<ResourceLocation>();
-		Set<MobSpawnType> types = new HashSet<MobSpawnType>();
+		Set<ResourceLocation> entities = new HashSet<>();
+		Set<MobSpawnType> types = new HashSet<>();
 
 		if (element.isJsonObject()) {
 			JsonObject json = element.getAsJsonObject();
 
 			if (json.has("entities")) {
 				for (JsonElement id : json.get("entities").getAsJsonArray()) {
-					entities.add(new ResourceLocation(id.getAsString()));
+					entities.add(ResourceLocation.parse(id.getAsString()));
 				}
 			}
 
@@ -59,7 +59,7 @@ public class FilterRules {
 			}
 		} else {
 			for (JsonElement id : element.getAsJsonArray()) {
-				entities.add(new ResourceLocation(id.getAsString()));
+				entities.add(ResourceLocation.parse(id.getAsString()));
 			}
 
 			types.add(MobSpawnType.CHUNK_GENERATION);

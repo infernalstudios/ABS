@@ -1,6 +1,5 @@
 package org.infernalstudios.advancement_based_spawning.mixin;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -12,7 +11,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.jetbrains.annotations.Nullable;
 
 @Mixin(Mob.class)
 public class MobMixin {
@@ -27,8 +25,8 @@ public class MobMixin {
     }
 
     @Inject(method = "finalizeSpawn", at = @At("HEAD"), cancellable = true)
-    private void abs$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag, CallbackInfoReturnable<SpawnGroupData> cir) {
-        if (Abs.shouldCancelSpawn(level, (Mob) (Object) this, reason)) {
+    private void abs$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+        if (Abs.shouldCancelSpawn(level, (Mob) (Object) this, spawnType)) {
             ((Mob) (Object) this).discard();
             cir.setReturnValue(null);
         }
