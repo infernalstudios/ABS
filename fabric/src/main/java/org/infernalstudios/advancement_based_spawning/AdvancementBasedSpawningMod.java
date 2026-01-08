@@ -21,7 +21,7 @@ public class AdvancementBasedSpawningMod implements ModInitializer {
 
             @Override
             public ResourceLocation getFabricId() {
-                return new ResourceLocation(Abs.MODID, "abs_loader");
+                return ResourceLocation.fromNamespaceAndPath(Abs.MODID, "abs_loader");
             }
 
             @Override

@@ -36,7 +36,6 @@ public class Abs {
 				SpawningRules rules = hasAdvancement(serverPlayer, advancement) ? advancementRule.getWith() : advancementRule.getWithout();
 
 				if (rules.getExcluded().getTypes().contains(spawnReason)) {
-					// Updated to use BuiltInRegistries for 1.20.1
 					if (rules.getExcluded().getEntities().contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()))) {
 						wantsToDeny = true;
 
