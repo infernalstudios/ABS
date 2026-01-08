@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://infernalstudios.org/",
+        "sources": "https://github.com/infernalstudios/ABS"
+    },
+    "license": "${license}",
+    "icon": "${mod_id}.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+          "org.infernalstudios.advancement_based_spawning.AdvancementBasedSpawningMod"
+        ],
+        "client": [
+          "org.infernalstudios.advancement_based_spawning.client.AdvancementBasedSpawningModClient"
+        ]
+    },
+    "mixins": [
+        "advancement_based_spawning.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.14",
+        "fabric": "*",
+        "minecraft": "${minecraft_version}",
+        "java": ">=17"
+    }
+}
+  
